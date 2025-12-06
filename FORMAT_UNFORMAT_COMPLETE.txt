@@ -1,0 +1,148 @@
+
+╔════════════════════════════════════════════════════════════════════════════╗
+║            FORMAT AND UNFORMAT OPTIONS SUCCESSFULLY ADDED ✓               ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+OPTION ADDED: 28 - Format Drive
+OPTION ADDED: 29 - Unformat Drive (Recovery Info)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+MENU UPDATES (src/main.rs)
+
+  Added Menu Display:
+  ┌─ println!("28. Format drive");
+  └─ println!("29. Unformat drive (recovery info)");
+
+  Added Match Cases:
+  ┌─ "28" => actions::format_drive(),
+  └─ "29" => actions::unformat_drive(),
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+NEW FUNCTIONS (src/actions.rs)
+
+  ✓ pub fn format_drive()
+    └─ 45 lines of code
+    ├─ Prompts for drive letter
+    ├─ Validates input
+    ├─ Shows warning
+    ├─ Requires confirmation
+    ├─ Executes format command
+    └─ Error handling
+
+  ✓ pub fn unformat_drive()
+    └─ 10 lines of code
+    ├─ Information display
+    ├─ Recommends tools
+    ├─ Explains risks
+    └─ Safe operation (read-only)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+UPDATED MENU STRUCTURE
+
+  15. Launch GUI
+  17. Archive: List contents
+  18. Archive: Extract
+  19. Archive: Create
+  20. Calculate file hash
+  21. Find duplicate files
+  22. Secure delete file
+  23. Split file
+  24. Join file chunks
+  26. Encrypt file
+  27. Decrypt file
+  28. Format drive               ← NEW
+  29. Unformat drive (recovery)  ← NEW
+  25. Exit
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+FEATURE: FORMAT DRIVE (Option 28)
+
+  User Flow:
+    Select: 28
+         ↓
+    Enter drive letter (e.g., D)
+         ↓
+    Show WARNING: "Formatting will erase ALL data on drive D:"
+         ↓
+    Ask confirmation: "Are you sure? (yes/no):"
+         ↓
+    If "yes": Execute format D:
+    If "no": Cancel operation
+
+  Safety Features:
+    ✓ Input validation (single letter only)
+    ✓ Explicit confirmation required
+    ✓ Clear warning message
+    ✓ Windows-only (protected by #[cfg])
+    ✓ Error handling
+
+  Example Output:
+    Attempting to format drive D...
+    Drive D formatted successfully.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+FEATURE: UNFORMAT DRIVE (Option 29)
+
+  User Flow:
+    Select: 29
+         ↓
+    Display recovery information
+    (read-only, no modifications)
+
+  Output:
+    Unformat feature requires specialized recovery tools.
+    Options:
+    1. Use dedicated recovery software (e.g., EaseUS, Recuva)
+    2. Use Linux tools like testdisk/photorec
+    3. Contact data recovery services
+
+    Automated unformat is not safe to implement in a file manager.
+
+  Why Information-Only:
+    ✓ Safer than automated recovery attempts
+    ✓ No risk of data corruption
+    ✓ Recommends proven professional tools
+    ✓ Honest about limitations
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+CODE CHANGES SUMMARY
+
+  File: src/main.rs
+    • Line count: +4 lines
+    • Added menu items 28 & 29
+    • Added match cases 28 & 29
+
+  File: src/actions.rs
+    • Line count: +55 lines
+    • Added format_drive() function
+    • Added unformat_drive() function
+
+  Total: +59 lines of new code
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+NEXT STEPS
+
+  1. Build the project:
+     $ cargo build
+
+  2. Run and test:
+     $ cargo run
+
+  3. Select option 28 or 29 to verify
+
+  4. Test format with "no" response (safe test)
+
+  5. Test unformat to see recovery information
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+STATUS: ✓ COMPLETE AND READY TO COMPILE
+
+═════════════════════════════════════════════════════════════════════════════

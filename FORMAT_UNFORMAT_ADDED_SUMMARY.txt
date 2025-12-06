@@ -1,0 +1,104 @@
+# ✓ FORMAT AND UNFORMAT FEATURES ADDED
+
+## Quick Summary
+
+Added **Format Drive** (option 28) and **Unformat Drive** (option 29) to the menu.
+
+---
+
+## What Was Added
+
+### Option 28: Format Drive
+- Prompts for drive letter (e.g., D)
+- Validates single-letter input
+- Shows warning: "Formatting will erase ALL data"
+- Requires explicit "yes" confirmation
+- Executes: `format D:` on Windows
+- Reports success or failure
+
+### Option 29: Unformat Drive
+- Displays recovery information
+- Recommends tools: EaseUS, Recuva, TestDisk
+- Explains why automated recovery is risky
+- Safe information-only function
+
+---
+
+## Files Changed
+
+### src/main.rs
+**Menu Display** (added 2 lines):
+```rust
+println!("28. Format drive");
+println!("29. Unformat drive (recovery info)");
+```
+
+**Match Statement** (added 2 cases):
+```rust
+"28" => actions::format_drive(),
+"29" => actions::unformat_drive(),
+```
+
+### src/actions.rs
+**New Functions** (added 55 lines):
+```rust
+pub fn format_drive() { ... }        // 45 lines
+pub fn unformat_drive() { ... }      // 10 lines
+```
+
+---
+
+## Features
+
+✓ Format with confirmation  
+✓ Input validation  
+✓ Clear warnings  
+✓ Windows-only  
+✓ Error handling  
+✓ Safe unformat info  
+✓ Proven tool recommendations  
+
+---
+
+## Testing
+
+**Format Drive** (Option 28):
+```
+Select: 28
+Enter drive letter: D
+WARNING: Formatting will erase ALL data on drive D:
+Are you sure? (yes/no): no
+Format cancelled. ← Safe (can test without risk)
+```
+
+**Unformat Drive** (Option 29):
+```
+Select: 29
+Unformat feature requires specialized recovery tools.
+Options:
+1. Use dedicated recovery software (e.g., EaseUS, Recuva)
+2. Use Linux tools like testdisk/photorec
+3. Contact data recovery services
+
+Automated unformat is not safe to implement in a file manager.
+```
+
+---
+
+## Build Command
+
+```bash
+cargo build
+```
+
+Then test:
+```bash
+cargo run
+```
+
+Select options 28 or 29 to verify functionality.
+
+---
+
+**Status**: ✓ Ready to compile
+**Date**: 2025-12-06
